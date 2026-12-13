@@ -10,3 +10,6 @@ __MACOSX/
 *.zip
 *.mp4
 *.mov
+.Rhistory
+.RData
+.Rproj.user/
