@@ -1,0 +1,131 @@
+CSE 5720 - Project 2
+Group 5
+Affordable Housing Maintenance Work Order System
+Backend Testing Results
+
+Test 1: Retrieve all work orders
+
+GET /api/work-orders
+
+Result:
+Successfully retrieved all 20 existing work orders
+from the PostgreSQL database.
+
+PASS
+
+
+Test 2: Filter work orders
+
+GET /api/work-orders?status=OPEN&priority=HIGH
+
+Result:
+Successfully returned six work orders with an
+OPEN status and HIGH priority.
+
+Work order IDs: 8, 9, 5, 6, 2, 1
+
+PASS
+
+
+Test 3: Create a new work order
+
+curl -X POST http://127.0.0.1:5000/api/work-orders \
+-H "Content-Type: application/json" \
+-d '{"unit_id":1,"resident_code_id":1,"category_id":1,"description":"Backend test - leaking faucet","priority":"HIGH"}'
+
+Output:
+{"message":"Work order created successfully","status":"OPEN","work_order_id":21}
+
+The new work order and its corresponding status
+history record were also verified in DBeaver.
+
+Work order ID: 21
+History ID: 31
+Status: OPEN
+
+The test records were removed after verification.
+
+PASS
+
+
+Test 4: Missing required input
+
+curl -i -X POST http://127.0.0.1:5000/api/work-orders \
+-H "Content-Type: application/json" \
+-d '{}'
+
+Output:
+HTTP/1.1 400 BAD REQUEST
+{"error":"Missing field: unit_id"}
+
+The backend correctly rejected the request because
+a required field was missing.
+
+PASS
+
+
+Test 5: Invalid foreign key
+
+curl -i -X POST http://127.0.0.1:5000/api/work-orders \
+-H "Content-Type: application/json" \
+-d '{"unit_id":99999,"resident_code_id":1,"category_id":1,"description":"Invalid unit test","priority":"HIGH"}'
+
+Output:
+HTTP/1.1 400 BAD REQUEST
+{"error":"Invalid reference or database constraint violation"}
+
+The backend correctly handled the database error
+without exposing internal database information.
+
+PASS
+
+
+Test 6: Search with no matching results
+
+curl -i "http://127.0.0.1:5000/api/work-orders?property_id=99999"
+
+Output:
+HTTP/1.1 200 OK
+[]
+
+The backend returned an empty array instead of
+producing an error.
+
+PASS
+
+
+Test 7: Retrieve lookup data (optional endpoint)
+
+curl -i http://127.0.0.1:5000/api/lookups
+
+Output:
+HTTP/1.1 200 OK
+
+Returned data:
+- 3 properties
+- 12 residential units
+- 10 resident codes
+- 6 issue categories
+- 3 priority levels
+- 4 work order statuses
+
+The backend successfully retrieved the lookup
+data that can be used by the frontend.
+
+PASS
+
+
+Final Results
+
+Total tests: 7
+Passed: 7
+Failed: 0
+
+All seven backend tests passed during local testing.
+The backend successfully communicates with the
+PostgreSQL database, retrieves and filters records,
+creates new work orders, validates input, and
+handles database errors.
+
+Frontend integration and end-to-end testing
+are still pending.

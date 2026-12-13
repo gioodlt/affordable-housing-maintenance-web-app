@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Housing Maintenance · Work Orders</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">HM</span>
+        <span>Housing Maintenance</span>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#work-orders" aria-current="page">Work orders</a>
+        <a href="#new-work-order">New work order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="lookup-error" class="notice error" hidden>
+      <p id="lookup-message" role="alert"></p>
+      <button id="retry-lookups" class="button secondary" type="button">Retry loading choices</button>
+    </div>
+
+    <section id="work-orders" aria-labelledby="search-title">
+      <div class="page-heading">
+        <div>
+          <h1 id="search-title" tabindex="-1">Work orders</h1>
+          <p>Find maintenance requests across your properties.</p>
+        </div>
+        <a class="button primary" href="#new-work-order"><span aria-hidden="true">+</span> New work order</a>
+      </div>
+
+      <div class="panel">
+        <form id="search-form" class="filters" aria-label="Filter work orders">
+          <label>Property
+            <select name="property_id"><option value="">All properties</option></select>
+          </label>
+          <label>Issue category
+            <select name="category_id"><option value="">All categories</option></select>
+          </label>
+          <label>Status
+            <select name="status"><option value="">All statuses</option></select>
+          </label>
+          <label>Priority
+            <select name="priority"><option value="">All priorities</option></select>
+          </label>
+          <div class="filter-actions">
+            <button class="button primary" type="submit">Search</button>
+            <button class="button secondary" type="reset">Clear</button>
+          </div>
+        </form>
+
+        <div class="results-heading">
+          <h2>Search results</h2>
+          <p id="result-count" role="status" aria-atomic="true"></p>
+        </div>
+        <div id="list-notice" class="notice neutral" aria-live="polite"></div>
+        <div id="table-wrap" class="table-wrap" role="region" aria-label="Work order results" tabindex="0" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Work order</th>
+                <th scope="col">Property / unit</th>
+                <th scope="col">Issue category</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Status</th>
+                <th scope="col">Submitted</th>
+                <th scope="col">Technician</th>
+              </tr>
+            </thead>
+            <tbody id="order-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="new-work-order" class="write-screen" aria-labelledby="new-title" hidden>
+      <div class="page-heading">
+        <div>
+          <h1 id="new-title" tabindex="-1">New work order</h1>
+          <p>Record a maintenance request for a residential unit.</p>
+        </div>
+      </div>
+
+      <div id="created" class="panel confirmation" hidden tabindex="-1">
+        <h2 id="created-title"></h2>
+        <p id="created-status"></p>
+        <div class="form-actions">
+          <a class="button primary" href="#work-orders">View work orders</a>
+          <button class="button secondary" id="create-another" type="button">Create another</button>
+        </div>
+      </div>
+
+      <form id="order-form" class="panel order-form">
+        <fieldset id="order-fields" disabled>
+          <legend class="sr-only">Work order details</legend>
+          <div class="form-grid">
+            <label>Property and unit
+              <select name="unit_id" required><option value="">Choose a unit</option></select>
+            </label>
+            <label>Resident code
+              <select name="resident_code_id" required><option value="">Choose a resident code</option></select>
+            </label>
+            <label>Issue category
+              <select name="category_id" required><option value="">Choose a category</option></select>
+            </label>
+            <label>Priority
+              <select name="priority" required><option value="">Choose a priority</option></select>
+            </label>
+            <label class="full-width">Description
+              <textarea name="description" rows="5" required placeholder="Describe the issue and where it is located."></textarea>
+            </label>
+          </div>
+        </fieldset>
+        <p id="form-error" class="notice error" role="alert" hidden></p>
+        <p id="form-status" class="form-status" role="status"></p>
+        <div class="form-actions">
+          <button id="submit-order" class="button primary" type="submit" disabled>Create work order</button>
+          <a href="#work-orders" class="button secondary">Back to work orders</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

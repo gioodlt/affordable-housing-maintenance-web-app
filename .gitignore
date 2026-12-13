@@ -1,0 +1,12 @@
+.env
+*.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+__MACOSX/
+.vscode/
+*.zip
+*.mp4
+*.mov
