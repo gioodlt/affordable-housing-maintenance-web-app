@@ -1,4 +1,4 @@
-# CSE 5720 Project 2
+# Database Systems Project 2
 ## Affordable Housing Maintenance Work-Order Web Application
 
 Group 5: Giovanni De La Torre, Edgar Hernandez, Daniel Santoscoy, and Harshil Patel
